@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="HotelFinderApp.Views.MainPage">
+
+    <VerticalStackLayout Padding="20" Spacing="12">
+
+        <Entry Placeholder="Enter city or location"
+           Text="{Binding Location}" />
+
+        <ActivityIndicator 
+        IsVisible="{Binding IsBusy}" 
+        IsRunning="{Binding IsBusy}" />
+
+        <Label Text="{Binding Message}"
+           TextColor="Gray"
+           HorizontalOptions="Center"/>
+
+        <CollectionView ItemsSource="{Binding Hotels}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="6" Padding="10">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Name}" FontSize="18"/>
+                            <Label Text="{Binding Address}" FontSize="12"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+
+
+</ContentPage>
